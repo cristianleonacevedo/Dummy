@@ -6,7 +6,7 @@ import Banner from "../molecules/Banner";
 const products = [
   { id: 1, name: "Mouse", price: 50000, image: "..." },
   { id: 2, name: "Teclado", price: 80000, image: "..." },
-  
+
   {
     id: 3,
     name: "Pantalla",
@@ -26,24 +26,22 @@ const products = [
 function Home() {
   return (
     <section>
-        
-        <Navbar />
+      <Navbar />
 
-        <Banner />
-        <h2 className="text-4xl font-bold m-2">Ofertas del día</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 p-2.5 bg-gray-100 py-6">
-        {products.map((p) => (
-          <ProductCard key={p.id} product={p} />
-        ))}
-        </div>
-
-        <h2 className="text-4xl font-bold m-2">Seleccionados para ti</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 p-2.5 bg-gray-100 py-6">
+      <Banner />
+      <h2 className="text-4xl font-bold m-2">Ofertas del día</h2>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-6 p-2.5 bg-gray-100 py-6">
         {products.map((p) => (
           <ProductCard key={p.id} product={p} />
         ))}
       </div>
 
+      <h2 className="text-4xl font-bold m-2">Seleccionados para ti</h2>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-6 p-2.5 bg-gray-100 py-6">
+        {products.map((p) => (
+          <ProductCard key={p.id} product={p} />
+        ))}
+      </div>
     </section>
   );
 }

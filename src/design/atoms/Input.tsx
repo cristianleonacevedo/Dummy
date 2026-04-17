@@ -1,24 +1,22 @@
-import "tailwindcss"
-import { useState } from "react";
+import "tailwindcss";
 
 type info = {
+  type: string;
+  placeholder: string;
+  value: string;
+  onChange: (value: string) => void;
+};
 
-    type: string;
-    placeholder: string;
-    value: string
-}
-
-function Input({ type, placeholder} : info) {
-
-    return(
-
-        <input type={type} 
-        placeholder={placeholder} 
-        className="w-full mb-3 p-2 border-2 rounded"
-        />
-
-    )
-
+function Input({ type, placeholder, value, onChange }: info) {
+  return (
+    <input
+      type={type}
+      placeholder={placeholder}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className="w-full mb-3 p-2 border-2 rounded"
+    />
+  );
 }
 
 export default Input;
